@@ -55,5 +55,5 @@ function filterParcels()
 
 function openDetails(id)
 {
-    window.location.href = "rider-delivery-details.html?id=" + id;
+    window.location.href = "rider-delivery-details.php?id=" + id;
 }

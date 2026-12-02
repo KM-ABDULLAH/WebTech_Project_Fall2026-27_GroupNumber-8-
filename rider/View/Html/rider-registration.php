@@ -100,7 +100,7 @@
 
         <p>
             Already have an account?
-            <a id="link" href="rider-login.html">Login Here</a>
+            <a id="link" href="rider-login.php">Login Here</a>
         </p>
 
     </div>

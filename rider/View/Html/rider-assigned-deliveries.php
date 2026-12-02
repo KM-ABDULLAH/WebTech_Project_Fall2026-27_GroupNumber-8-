@@ -20,13 +20,13 @@
         <h2>Courier Management</h2>
         <h3>Rider Menu </h3>
 
-           <p>  <a href="rider-dashboard.html">Dashboard</a>
+           <p>  <a href="rider-dashboard.php">Dashboard</a>
 </p>
 
         <p>Assigned Deliveries</p>
             
            <p>
-    <a href="rider-update-status.html">Update Status</a>
+    <a href="rider-update-status.php">Update Status</a>
 </p>
 
       </div>  

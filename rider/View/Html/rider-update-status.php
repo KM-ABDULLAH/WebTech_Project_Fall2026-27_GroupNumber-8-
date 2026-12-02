@@ -19,14 +19,14 @@
             <h3>Rider Menu</h3>
 
             <p>
-                <a href="rider-dashboard.html">Dashboard</a>
+                <a href="rider-dashboard.php">Dashboard</a>
             </p>
 
             <p>
-                <a href="rider-assigned-deliveries.html">Assigned Deliveries</a>
+                <a href="rider-assigned-deliveries.php">Assigned Deliveries</a>
             </p>
 <p>
-                <a href="rider-delivery-details.html">Delivery Details</a>
+                <a href="rider-delivery-details.php">Delivery Details</a>
             </p>
             <p>Update Status</p>
 

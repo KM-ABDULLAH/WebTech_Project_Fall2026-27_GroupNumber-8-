@@ -20,11 +20,11 @@
             <p>Dashboard</p>
 
             <p>
-                <a href="rider-assigned-deliveries.html">Assigned Deliveries</a>
+                <a href="rider-assigned-deliveries.php">Assigned Deliveries</a>
             </p>
 
             <p>
-        <a href="rider-update-status.html">Update Status</a>
+        <a href="rider-update-status.php">Update Status</a>
     </p>
 
         </div>
@@ -43,12 +43,12 @@
 
                 <p>View your assigned pickup and delivery tasks.</p>
 
-                <a href="rider-assigned-deliveries.html">View Assigned Deliveries</a>
+                <a href="rider-assigned-deliveries.php">View Assigned Deliveries</a>
 
             </div>
 
             <div class="logout">
-                <a href="rider-login.html">Logout</a>
+                <a href="rider-login.php">Logout</a>
             </div>
 
         </div>

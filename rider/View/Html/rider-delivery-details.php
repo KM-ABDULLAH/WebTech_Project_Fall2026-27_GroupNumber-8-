@@ -19,17 +19,17 @@
 
             
        <p>
-        <a href="rider-dashboard.html">Dashboard</a>
+        <a href="rider-dashboard.php">Dashboard</a>
     </p>
 
 
   <p>
-        <a href="rider-assigned-deliveries.html">Assigned Deliveries</a>
+        <a href="rider-assigned-deliveries.php">Assigned Deliveries</a>
     </p>
 
 
  <p>
-        <a href="rider-update-status.html">Update Status</a>
+        <a href="rider-update-status.php">Update Status</a>
     </p>
         </div>
 
@@ -81,7 +81,7 @@
 
     </table>
 
-    <a href="rider-assigned-deliveries.html">
+    <a href="rider-assigned-deliveries.php">
        
         Back to Assigned Deliveries </a>
 

@@ -42,7 +42,7 @@
             </fieldset>
         </form>
 
-        <p>Dont have an account? <a href="rider-registration.html">Register here</a></p>
+        <p>Dont have an account? <a href="rider-registration.php">Register here</a></p>
 
     </div>
     <div class="footer">
