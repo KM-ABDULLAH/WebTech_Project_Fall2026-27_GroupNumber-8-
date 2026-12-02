@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function()
         {
             if(collect_data() == true)
             {
-                alert("Congratulations! Your Registration is Successful!");
+                alert("Client-side Validation Passed!");
 
             }
             else{
@@ -162,36 +162,30 @@ function validateDob()
 }
 
 
-function  validateShift()
+function validateShift()
 {
-     let shifts = document.querySelectorAll('input[name="shift"]');
+    let shifts = document.querySelectorAll('input[name="shift[]"]');
 
     let ShiftError = document.getElementById("ShiftError");
+        let selectedShifts = [];
 
-    let selectedShifts = [];
-
-for(let i = 0; i < shifts.length; i++)
+    for(let i = 0; i < shifts.length; i++)
     {
-        if(shifts[i].checked)
-        {
-            selectedShifts.push(shifts[i].value);
+     if(shifts[i].checked)
+    {
+         selectedShifts.push(shifts[i].value);
         }
     }
-
-    if(selectedShifts.length == 0)
+      if(selectedShifts.length == 0)
     {
-        ShiftError.innerHTML = "Please Select at least One Shift";
-
+    ShiftError.innerHTML = "Please Select at least One Shift";
         return false;
     }
     else
     {
-        ShiftError.innerHTML = "";
-
+     ShiftError.innerHTML = "";
         return true;
     }
-
-
 }
 
 function validatePassword()
@@ -206,7 +200,7 @@ function validatePassword()
        
           return false;
     }
-      else if(password.length < 6)
+      else if(password.length < 8)
     {
           Error.innerHTML = "Password Must be at least 6 Characters";
        
