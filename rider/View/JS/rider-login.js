@@ -1,5 +1,3 @@
-
-
 document.addEventListener("DOMContentLoaded", function()
 {
     const form = document.getElementById("LoginForm");
@@ -8,11 +6,13 @@ document.addEventListener("DOMContentLoaded", function()
     {
         form.addEventListener("submit", function(event)
         {
-            event.preventDefault();
-
             if(collect_data() == true)
             {
-                window.location.href = "rider-dashboard.php";
+                alert("JS Validation Pass");
+            }
+            else
+            {
+                event.preventDefault();
             }
         });
     }

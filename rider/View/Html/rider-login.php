@@ -1,3 +1,7 @@
+<?php 
+include "../../Controller/rider-login-controller.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +16,7 @@
     <div class="container">
         <h1>Rider Login</h1>
         <p>Login To Your Rider Account</p>
-        <form id="LoginForm">
+        <form id="LoginForm"  method="post" action="" >
             <fieldset>
                 <legend>Login Information</legend>
                 <table>
@@ -21,8 +25,12 @@
                             <label for="riderEmail">Email</label>
                         </td>
                         <td>
-                            <input type="email" id="riderEmail">
+                            <input type="email" id="riderEmail" name="riderEmail" value="<?php echo htmlspecialchars($Email); ?>">
                             <p id="EmailError"></p>
+
+                            <span class="error">
+                                <?php echo $EmailError;?>
+                          </span>
                         </td>
                     </tr>
                     <tr>
@@ -30,8 +38,11 @@
                             <label for="riderPassword">Password</label>
                         </td>
                         <td>
-                            <input type="password" id="riderPassword">
+                            <input type="password" id="riderPassword" name="riderPassword" value="<?php echo $Password ?>">
                             <p id="PasswordError"></p>
+                            <span class="error">
+                                <?php echo $PasswordError?>
+                                </span>
                         </td>
                     </tr>
                 </table>
