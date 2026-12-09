@@ -48,7 +48,7 @@
             </div>
 
             <div class="logout">
-                <a href="rider-login.php">Logout</a>
+                 <a href="../../Controller/logout.php">Logout</a>
             </div>
 
         </div>

@@ -44,8 +44,19 @@ include "../../Controller/rider-login-controller.php";
                                 <?php echo $PasswordError?>
                                 </span>
                         </td>
+
+                       
                     </tr>
+
+                     
                 </table>
+
+                <P>
+                             <input type="checkbox" id="remember" name="remember"
+                             <?php if($Remember) echo "checked"; ?>>
+
+                             Remember ME
+                        </p>
 
                 <br>
                 <input type="submit" id="submit" value="Login">
