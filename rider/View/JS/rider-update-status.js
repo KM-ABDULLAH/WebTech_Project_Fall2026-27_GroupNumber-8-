@@ -7,12 +7,14 @@ document.addEventListener("DOMContentLoaded", function()
     {
         form.addEventListener("submit", function(event)
         {
-            event.preventDefault();
-
-            if(collect_data() == true)
-            {
-                alert("All fields are valid! Status update form submitted.");
-            }
+             if(collect_data() == true)
+    {
+        alert("All fields are valid! Status update form submitted.");
+    }
+    else
+    {
+        event.preventDefault();
+    }
         });
     }
 });

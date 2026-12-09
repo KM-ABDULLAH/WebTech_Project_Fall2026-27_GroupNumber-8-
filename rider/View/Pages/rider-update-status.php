@@ -1,4 +1,6 @@
-
+<?php
+include "../../Controller/rider-update-status-controller.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,7 +43,7 @@
 
             <div class="status-box">
 
-                <form id="statusForm">
+                <form id="statusForm" method="post" action="">
 
                     <fieldset>
                         <legend>Parcel Status Information</legend>
@@ -53,8 +55,13 @@
                                     <label for="trackingId">Tracking ID:</label>
                                 </td>
                                 <td>
-                                    <input type="text" id="trackingId">
-                                    <p id="TrackingError"></p> </td>
+                                    <input type="text" id="trackingId" name="trackingId" value="<?php echo htmlspecialchars($TrackingId); ?>">
+                                    <p id="TrackingError"></p> 
+                                 <span class="error">
+                                    <?php echo $   $TrackingError; ?>
+
+                                             </span>
+                                </td>
                             </tr>
 
                             <tr>
@@ -76,8 +83,14 @@
                                     <label for="otp">Delivery OTP:</label>
                                 </td>
                                 <td>
-                                    <input type="text" id="otp">
-                                    <p id="OtpError"></p> </td>
+                                    <input type="text" id="otp" name="otp">
+                                    <p id="OtpError"></p> 
+                                <span class="error">
+
+                                <?php echo $OtpError; ?>
+
+                                       </span>
+                                </td>
                             </tr>
 
                             <tr>
