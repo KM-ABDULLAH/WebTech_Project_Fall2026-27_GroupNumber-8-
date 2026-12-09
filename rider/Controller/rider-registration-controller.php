@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . "/../Model/db.php";
+
 function validateName($Name)
 {
     if($Name=="")
@@ -143,8 +145,25 @@ $ConfirmPasswordError=validateConPassword($Password,$ConfirmPassword);
    if($NameError=="" && $PhoneError=="" && $EmailError =="" && $GenderError =="" &&  $DobError == "" &&
        $ShiftError=="" && $PasswordError=="" && $ConfirmPasswordError== "")
        {
+             $db=new database();
+
+             if($db->rider($Email))
+                {
+                    $EmailError="EMAIL already exist";
+                }
+
+                else if($db->createRider($Name,$Email,$Phone,$Gender,$Dob,$Shift
+                ,$Password))
+                {
           header("Location: rider-login.php");
                 exit();
+                }
+                else{
+                    $EmailError="Registration failed";
+                }
+
+
+
        }
 
     }
