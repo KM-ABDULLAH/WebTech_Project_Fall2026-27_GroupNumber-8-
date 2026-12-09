@@ -58,7 +58,7 @@ include "../../Controller/rider-update-status-controller.php";
                                     <input type="text" id="trackingId" name="trackingId" value="<?php echo htmlspecialchars($TrackingId); ?>">
                                     <p id="TrackingError"></p> 
                                  <span class="error">
-                                    <?php echo $   $TrackingError; ?>
+                                    <?php echo    $TrackingError; ?>
 
                                              </span>
                                 </td>
@@ -111,6 +111,10 @@ include "../../Controller/rider-update-status-controller.php";
                     </fieldset>
 
                 </form>
+
+                <p class="success">
+             <?php echo $Message; ?>
+                      </p>
 
             </div>
 
