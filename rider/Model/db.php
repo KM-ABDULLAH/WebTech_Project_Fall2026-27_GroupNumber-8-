@@ -41,7 +41,7 @@ class database
     $stmt->execute();
     $stmt->store_result();
 
-    $exist=$stmt->num_rows()>0;
+    $exist=$stmt->num_rows>0;
 
     $stmt->close();
 
