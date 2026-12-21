@@ -33,7 +33,7 @@ class database
         }
    }
 
-   public function rider($Email)
+   public function rider($Email)  //exist kore kina
    {
     $sql="SELECT id FROM riders WHERE rider_email=?";
     $stmt=$this->conn->prepare($sql);
@@ -41,7 +41,7 @@ class database
     $stmt->execute();
     $stmt->store_result();
 
-    $exist=$stmt->num_rows()>0;
+    $exist=$stmt->num_rows>0;
 
     $stmt->close();
 
@@ -75,6 +75,28 @@ class database
 
         return $success;
         
+    }
+
+    public function loginRider($Email,$Password)
+    {
+        $sql="Select id, rider_name,rider_email,password from riders where rider_email=?";
+
+        $stmt =$this->conn->prepare($sql);
+        $stmt->bind_param("s",$Email);
+        $stmt->execute();
+
+        $result=$stmt->get_result();
+        $rider=$result->fetch_assoc();
+
+        $stmt->close();
+
+
+        if($rider && password_verify($Password,$rider["password"]))
+            {
+                return $rider;
+            }
+
+            return null;
     }
 
 }
