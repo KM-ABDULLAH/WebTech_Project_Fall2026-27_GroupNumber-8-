@@ -64,6 +64,10 @@ include "../../Controller/rider-login-controller.php";
             </fieldset>
         </form>
 
+        <p class="error" style="color : red;">
+            <?php echo $Message; ?>
+</p>
+
         <p>Dont have an account? <a href="rider-registration.php">Register here</a></p>
 
     </div>
