@@ -38,12 +38,15 @@ include "../../Controller/rider-registration-controller.php";
 
                     <tr>
                         <td><label for="riderEmail">Email:</label></td>
-                        <td><input type="email" name="riderEmail" id="riderEmail" value="<?php echo htmlspecialchars($Email);?>">
+                        <td><input type="email" name="riderEmail" id="riderEmail" value="<?php echo htmlspecialchars($Email);?>" oninput="checkEmail()">
                         <p id="EmailError"> </p> 
                         
                           <span class="error">
                       <?php echo $EmailError; ?>
                      </span>
+
+                     <span id="emailresponse" class="error"></span>
+                     
                     </td>
                     </tr>
 

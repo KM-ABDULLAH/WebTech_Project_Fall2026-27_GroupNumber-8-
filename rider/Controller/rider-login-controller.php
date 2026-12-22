@@ -1,4 +1,6 @@
 <?php 
+
+require_once __DIR__."/../Model/db.php";
   
   session_start();
 
@@ -36,6 +38,8 @@
 
   $EmailError=$PasswordError="";
 
+  $Message="";
+
   $Remember=false;
 
   if(isset($_COOKIE["remember_email"]))
@@ -54,11 +58,18 @@
 
             if($EmailError=="" && $PasswordError=="")
             {
-                $_SESSION["rider_logged_in"]=true;
-                $_SESSION["rider_email"]=$Email;
+                 $db=new database();
+
+                 $Rider=$db->loginRider($Email,$Password);
 
 
-                if($Remember)
+                if($Rider)
+                    {
+                        session_regenerate_id(true);
+                        $_SESSION["rider_logged_in"]=true;
+                        $_SESSION["rider_email"]=$Rider["rider_email"];
+
+                       if($Remember)
                     {
                         setcookie("remember_email",$Email,time()+86400,"/");
                     }
@@ -70,6 +81,15 @@
 
                 header("Location: rider-dashboard.php");
                 exit();
+
+                    }
+                    else{
+                        $Message="Invalid your email or password";
+                    }
+
+
+
+             
             }
         }
 

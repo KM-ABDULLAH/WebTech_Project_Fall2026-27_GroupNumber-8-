@@ -1,0 +1,8 @@
+.wrap { max-width: 640px; margin: 32px auto; padding: 0 16px; }
+.wrap h1 { font-size: 1.5rem; margin-bottom: 4px; }
+.sub { color: var(--muted); margin-bottom: 20px; }
+h2 { font-size: 1.05rem; margin: 20px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.check { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 16px; }
+.check input { width: auto; margin-top: 5px; }
+.check label { font-weight: 400; margin: 0; }
+.switch { text-align: center; margin-top: 16px; font-size: 0.95rem; }

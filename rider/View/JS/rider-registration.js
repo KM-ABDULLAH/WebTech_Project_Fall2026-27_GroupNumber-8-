@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function()
 {
     const form = document.querySelector("form");
@@ -202,7 +203,7 @@ function validatePassword()
     }
       else if(password.length < 8)
     {
-          Error.innerHTML = "Password Must be at least 6 Characters";
+          Error.innerHTML = "Password Must be at least 8 Characters";
        
           return false;
     }
@@ -240,4 +241,34 @@ function validateConfirmPassword()
         Error.innerHTML = "";
         return true;
     }
+
+
+    
 }
+
+
+function checkEmail()
+    {
+        
+        let Email=document.getElementById("riderEmail").value;
+        let response =document.getElementById("emailresponse");
+        let xhttp=new XMLHttpRequest();
+
+        xhttp.onreadystatechange=function()
+        {
+            if(this.readyState==4 && this.status==200)
+            {
+                response.innerHTML=this.responseText;
+            }
+
+            else if(this.readyState==4)
+            {
+                response.innerHTML="Error"+this.responseText;
+            }
+        }
+
+        xhttp.open("POST","../../Controller/rider-registration-controller.php", true);
+        xhttp.setRequestHeader("Content-Type","application/x-www-form-urlencoded");
+    xhttp.send("checkEmail=1&riderEmail="+encodeURIComponent(Email));
+    
+    }

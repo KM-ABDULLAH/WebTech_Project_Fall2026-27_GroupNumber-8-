@@ -115,7 +115,25 @@ function validateConPassword($Password,$ConfirmPassword)
             }
             return "";
 }
-  
+
+if(isset($_POST["checkEmail"]))
+{
+    $Email=trim($_POST["riderEmail"]??"");
+    $EmailError=validateEmail($Email);
+
+    if($EmailError=="")
+        {
+            $db=new database();
+
+            if($db->rider($Email))
+                {
+                  $EmailError="<span style='color: red;'>Email Already Exist</span>";
+                }
+        }
+
+        echo $EmailError=="" ? "<span class='success' style ='color : green;'>Email Available </span>" : $EmailError;
+        exit();
+}  
 $Name=$Phone=$Email=$Gender=$Dob=$Password=$ConfirmPassword="";
 
 $Shift=array();
