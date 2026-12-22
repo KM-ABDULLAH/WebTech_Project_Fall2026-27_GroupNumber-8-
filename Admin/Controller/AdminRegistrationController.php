@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../Model/db.php";
+require_once __DIR__ . "/../Model/Database.php";
 
 function validateName($Name)
 {
@@ -83,7 +83,6 @@ $Name = $Email = $Phone = $Gender = $Password = $Confirm = "";
 $NameError = $EmailError = $PhoneError = $GenderError = $PasswordError = $ConfirmError = "";
 $Message = "";
 
-// ---------- AJAX: live email check (answers the background request, then stops) ----------
 if(isset($_POST["checkEmail"]))
 {
     $Email = trim($_POST["email"] ?? "");
@@ -91,7 +90,7 @@ if(isset($_POST["checkEmail"]))
     if($EmailError == "")
     {
         $db = new Database();
-        if($db->adminExist($Email))
+        if($db->admin($Email))
         {
             $EmailError = "This Email is Already Registered";
         }
@@ -119,7 +118,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     if($NameError == "" && $EmailError == "" && $PhoneError == "" && $GenderError == "" && $PasswordError == "" && $ConfirmError == "")
     {
         $db = new Database();
-        if($db->adminExist($Email))
+        if($db->admin($Email))
         {
             $EmailError = "This Email is Already Registered";
         }
