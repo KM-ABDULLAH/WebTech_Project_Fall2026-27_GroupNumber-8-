@@ -1,0 +1,12 @@
+.menu { display: flex; gap: 10px; padding: 16px 20px 0 20px; flex-wrap: wrap; }
+.menu a { display: inline-block; margin: 0 auto; padding: 10px 18px; border-radius: 10px; background: var(--green-dark); color: white; cursor: pointer; text-decoration: none; }
+.menu a:hover, .menu a:focus { background: var(--amber); outline: none; }
+.logout { display: inline-block; padding: 10px 18px; border-radius: 10px; background: var(--green-dark); color: white !important; cursor: pointer; text-decoration: none; }
+.logout:hover, .logout:focus { background: var(--amber); outline: none; }
+
+.content { padding: 20px; }
+.page { display: none; }
+.page.show { display: block; }
+table { width: 100%; border-collapse: collapse; border: 1px solid var(--amber); }
+th, td { text-align: left; padding: 8px; border: 1px solid var(--amber); }
+#successMsg { display: none; background: #d9f2d9; padding: 10px; margin-bottom: 12px; }
