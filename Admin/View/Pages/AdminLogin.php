@@ -51,6 +51,6 @@ include "../../Controller/AdminLoginController.php";
         </div>
         <div class="loginlink"> Don't have an account? <a href="AdminRegistration.php">Register</a> </div>
     </form>
-    <script src="AdminLogin.js"></script>
+    <script src="../JS/AdminLogin.js"></script>
 </body>
 </html>

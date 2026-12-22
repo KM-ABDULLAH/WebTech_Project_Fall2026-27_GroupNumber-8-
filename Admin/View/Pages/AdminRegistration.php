@@ -74,6 +74,6 @@ include "../../Controller/AdminRegistrationController.php";
         </div>
         <div class="loginlink">Already have an account? <a href="AdminLogin.php">Login</a></div>
     </form>
-    <script src="AdminValidation.js"></script>
+    <script src="../JS/AdminValidation.js"></script>
 </body>
 </html>
