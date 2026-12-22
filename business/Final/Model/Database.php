@@ -31,7 +31,6 @@ class Database
         }
     }
 
-    // ================= TABLES =================
     private function createTables()
     {
         $tables=[
@@ -55,20 +54,6 @@ class Database
                 password_hash VARCHAR(255) NOT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )",
-            "orders (
-                id INT AUTO_INCREMENT PRIMARY KEY,
-                order_code VARCHAR(20) NOT NULL UNIQUE,
-                business_id INT NOT NULL,
-                receiver_name VARCHAR(100) NOT NULL,
-                receiver_phone VARCHAR(11) NOT NULL,
-                address VARCHAR(255) NOT NULL,
-                item VARCHAR(150) NOT NULL,
-                weight_kg INT NOT NULL DEFAULT 1,
-                price INT NOT NULL,
-                status VARCHAR(30) NOT NULL DEFAULT 'Pending',
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                FOREIGN KEY (business_id) REFERENCES businesses(id) ON DELETE CASCADE
-            )",
             "users (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 fullname VARCHAR(100) NOT NULL,
@@ -81,14 +66,6 @@ class Database
                 city VARCHAR(60),
                 address VARCHAR(255)
             )",
-            "customer_parcels (
-                id INT AUTO_INCREMENT PRIMARY KEY,
-                parcel_code VARCHAR(50),
-                user_id INT,
-                sent_by VARCHAR(100),
-                expected_date DATE,
-                status VARCHAR(30) DEFAULT 'Pending'
-            )",
             "riders (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 rider_name VARCHAR(100) NOT NULL,
@@ -99,12 +76,43 @@ class Database
                 shift VARCHAR(100),
                 password VARCHAR(255) NOT NULL
             )",
+            "orders (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                order_code VARCHAR(20) NOT NULL UNIQUE,
+                business_id INT NOT NULL,
+                admin_id INT,
+                receiver_name VARCHAR(100) NOT NULL,
+                receiver_phone VARCHAR(11) NOT NULL,
+                address VARCHAR(255) NOT NULL,
+                item VARCHAR(150) NOT NULL,
+                weight_kg INT NOT NULL DEFAULT 1,
+                price INT NOT NULL,
+                status VARCHAR(30) NOT NULL DEFAULT 'Pending',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (business_id) REFERENCES businesses(id) ON DELETE CASCADE,
+                FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE SET NULL
+            )",
+            "customer_parcels (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                parcel_code VARCHAR(50),
+                user_id INT,
+                order_id INT UNIQUE,
+                sent_by VARCHAR(100),
+                expected_date DATE,
+                status VARCHAR(30) DEFAULT 'Pending',
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+                FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+            )",
             "rider_parcels (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 tracking_id VARCHAR(50),
+                rider_id INT,
+                order_id INT UNIQUE,
                 status VARCHAR(30) DEFAULT 'Pending',
                 delivery_otp VARCHAR(10),
-                proof_file VARCHAR(255)
+                proof_file VARCHAR(255),
+                FOREIGN KEY (rider_id) REFERENCES riders(id) ON DELETE SET NULL,
+                FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
             )"
         ];
 
@@ -114,8 +122,8 @@ class Database
         }
     }
 
-    // ================= ADMIN =================
-    public function admin($Email)   //exist kore kina
+    // admin
+    public function admin($Email)   
     {
         $sql="SELECT id FROM admins WHERE email=?";
         $stmt=$this->conn->prepare($sql);
@@ -154,7 +162,17 @@ class Database
         return null;
     }
 
-    // ================= BUSINESS =================
+    public function assignOrderAdmin($OrderId,$AdminId)
+    {
+        $sql="UPDATE orders SET admin_id=? WHERE id=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("ii",$AdminId,$OrderId);
+        $success=$stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    // business
     public function findBusiness($Email)
     {
         $sql="SELECT * FROM businesses WHERE email=?";
@@ -180,7 +198,7 @@ class Database
         return $success;
     }
 
-    // ================= ORDERS =================
+    // orders
     public function getOrders($BusinessId)
     {
         $sql="SELECT order_code AS id, receiver_name AS receiver, item,
@@ -206,8 +224,8 @@ class Database
         return $success;
     }
 
-    // ================= USER =================
-    public function user($Username)   //exist kore kina
+    // users
+    public function user($Username)   
     {
         $sql="SELECT id FROM users WHERE username=?";
         $stmt=$this->conn->prepare($sql);
@@ -249,13 +267,13 @@ class Database
         return null;
     }
 
-    // ================= CUSTOMER PARCEL =================
-    public function createCustomerParcel($ParcelCode,$UserId,$SentBy,$ExpectedDate)
+    // customer parcels
+    public function createCustomerParcel($ParcelCode,$UserId,$SentBy,$ExpectedDate,$OrderId=null)
     {
-        $sql="INSERT INTO customer_parcels (parcel_code,user_id,sent_by,expected_date)
-        VALUES(?,?,?,?)";
+        $sql="INSERT INTO customer_parcels (parcel_code,user_id,order_id,sent_by,expected_date)
+        VALUES(?,?,?,?,?)";
         $stmt=$this->conn->prepare($sql);
-        $stmt->bind_param("siss",$ParcelCode,$UserId,$SentBy,$ExpectedDate);
+        $stmt->bind_param("siiss",$ParcelCode,$UserId,$OrderId,$SentBy,$ExpectedDate);
         $success=$stmt->execute();
         $stmt->close();
         return $success;
@@ -272,8 +290,8 @@ class Database
         return $parcels;
     }
 
-    // ================= RIDER =================
-    public function rider($Email)   //exist kore kina
+    // riders
+    public function rider($Email)  
     {
         $sql="SELECT id FROM riders WHERE rider_email=?";
         $stmt=$this->conn->prepare($sql);
@@ -320,25 +338,59 @@ class Database
         return null;
     }
 
-    // ================= RIDER PARCEL =================
-    public function getRiderParcels()
+    // rider parcels
+    public function createRiderParcel($TrackingId,$OrderId,$RiderId,$DeliveryOtp)
     {
-        $result=$this->conn->query("SELECT * FROM rider_parcels ORDER BY id DESC");
-        return $result->fetch_all(MYSQLI_ASSOC);
+        $sql="INSERT INTO rider_parcels (tracking_id,order_id,rider_id,delivery_otp)
+        VALUES(?,?,?,?)";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("siis",$TrackingId,$OrderId,$RiderId,$DeliveryOtp);
+        $success=$stmt->execute();
+        $stmt->close();
+        return $success;
     }
 
-    public function updateRiderParcel($Id,$Status,$ProofFile)
+    public function getRiderParcels($RiderId=null)
+    {
+        if($RiderId===null)
+        {
+            $result=$this->conn->query("SELECT * FROM rider_parcels ORDER BY id DESC");
+            return $result->fetch_all(MYSQLI_ASSOC);
+        }
+
+        $sql="SELECT * FROM rider_parcels WHERE rider_id=? ORDER BY id DESC";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("i",$RiderId);
+        $stmt->execute();
+        $parcels=$stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return $parcels;
+    }
+
+    public function updateRiderParcel($Id,$Status,$ProofFile,$RiderId=null)
     {
         $sql="UPDATE rider_parcels SET status=?, proof_file=? WHERE id=?";
+        if($RiderId!==null)
+        {
+            $sql.=" AND rider_id=?";
+        }
         $stmt=$this->conn->prepare($sql);
-        $stmt->bind_param("ssi",$Status,$ProofFile,$Id);
+
+        if($RiderId===null)
+        {
+            $stmt->bind_param("ssi",$Status,$ProofFile,$Id);
+        }
+        else
+        {
+            $stmt->bind_param("ssii",$Status,$ProofFile,$Id,$RiderId);
+        }
+
         $success=$stmt->execute();
         $stmt->close();
         return $success;
     }
 }
 
-// Your controllers use these two classes
 class Business
 {
     public static function findByEmail($Email)
