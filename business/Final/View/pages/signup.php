@@ -9,12 +9,12 @@ $old = $old ?? [];
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Customer sign up – ParcelPaiso?</title>
-  <link rel="stylesheet" href="View/css/style.css">
-  <link rel="stylesheet" href="View/css/signup.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/signup.css">
 </head>
 <body data-router="index.php">
   <nav class="navbar">
-    <a class="logo" href="index.php"><img src="View/image/logo.png" alt="Parcel Paiso?"></a>
+    <a class="logo" href="index.php"><img src="../image/logo.png" alt="Parcel Paiso?"></a>
     <div class="nav-links"><a href="index.php?page=business&mode=login">Log in</a></div>
   </nav>
 
@@ -91,10 +91,10 @@ $old = $old ?? [];
         <?php endforeach; ?>
         <button class="btn btn-full" type="submit">Create account</button>
       </form>
-      <p class="switch">Already have an account? <a href="index.php?page=business&mode=login">Log in</a></p>
+      <p class="switch">Already have an account? <a href="business.php?page=business&mode=login">Log in</a></p>
     </div>
   </main>
 
-  <script src="View/js/signup.js"></script>
+  <script src="../js/signup.js"></script>
 </body>
 </html>
