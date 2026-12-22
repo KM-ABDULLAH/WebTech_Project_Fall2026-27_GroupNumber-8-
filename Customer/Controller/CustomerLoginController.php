@@ -59,6 +59,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             session_regenerate_id(true);
             $_SESSION["logged_in"] = true;
             $_SESSION["username"] = $UserName;
+            $_SESSION["user_id"]=$User["id"];
             $Message="Login Successful";
 
             if($Remember)
@@ -70,7 +71,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 setcookie("remember_user", "", time() - 86400, "/");
             }
 
-            header("Location: CustomerDashboard.php");
+            header("Location: customerDashboard.php");
             exit();
         }
         else

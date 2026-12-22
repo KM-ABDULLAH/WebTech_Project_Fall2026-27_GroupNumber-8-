@@ -17,7 +17,7 @@ include "../../Controller/CustomerRegistrationController.php";
         <p>Create an account to book and track your parcels</p>
     </div>
     <div class ="topnav">
-        <a href="customerRegistration.html" class="active">Registration</a>
+        <a href="customerRegistration.php" class="active">Registration</a>
 
     </div>
     <form id="registerForm" method="post" action="" novalidate>
@@ -83,8 +83,10 @@ include "../../Controller/CustomerRegistrationController.php";
                     <table>
                         <tr>
                             <td><label for="username">Username:</label></td>
-                            <td><input type= "text" id="username" name="username" value="<?php echo htmlspecialchars($UserName); ?>" required>
-                             <span class="error" id="UsernameError"><?php echo $UserNameError; ?></span></td>
+                            <td><input type= "text" id="username" name="username" value="<?php echo htmlspecialchars($UserName); ?>" oninput="checkUser()" required>
+                              <span id="userresponse" class="error">
+                                <?php echo $UserNameError; ?>
+                            </span></td>
                         </tr>
                         <tr>
                             <td><label for="password">Password:</label></td>
@@ -107,7 +109,7 @@ include "../../Controller/CustomerRegistrationController.php";
 
                 <button type="submit" class="btn">Register</button>
                 <button type="reset">Clear</button>
-                <p> Already have an account? <a href="login.html">Login here</a></p>
+                <p> Already have an account? <a href="login.php">Login here</a></p>
                 </form>
                 
 

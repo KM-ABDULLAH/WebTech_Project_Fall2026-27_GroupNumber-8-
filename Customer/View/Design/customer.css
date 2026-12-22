@@ -303,3 +303,8 @@ button[type="reset"]{
 html{
     scroll-behavior: smooth;
 }
+.topnav a.logout {
+    float: right;
+}
+.success
+{color: green;}

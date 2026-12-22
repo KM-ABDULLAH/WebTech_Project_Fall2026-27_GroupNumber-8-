@@ -1,9 +1,3 @@
-let parcels={
-    "PP-1042":{sender:"Pet Essentials",location: "Dhaka Hub", status:"On The Way", cls:"transit"},
-    "PP-1067":{sender:"Fashion House",location: "Delivered to your address", status:"Delivered", cls:"delivered"},
-    "PP-1075":{sender:"Techno BD",location: "Awaiting Pickup", status:"Pending", cls:"pending"}
-
-};
 
 
 
@@ -34,15 +28,10 @@ if (registerForm) {
         }
     });
 }
-
-const trackForm=document.getElementById("trackForm")
-if(trackForm){
-    trackForm.addEventListener("submit",function(event){
-        event.preventDefault()
-        trackParcel();
-    })
 }
-})
+)
+
+
 
 
 function collect_login_data()
@@ -262,7 +251,7 @@ function validateAddress()
 function validateUsername()
 {
     let user = document.getElementById("username").value.trim();
-    let userError = document.getElementById("UsernameError");
+    let userError = document.getElementById("userresponse");
 
     if (user == "")
     {
@@ -343,35 +332,25 @@ function validateTerms()
     }
 }
 
-function trackParcel()
+
+function checkUser()
 {
-    let id = document.getElementById("parcelId").value.trim().toUpperCase();
-    let error = document.getElementById("ParcelError");
-    let result = document.getElementById("TrackResult");
-
-    result.innerHTML = "";
-
-    if (id === "")
-    {
-        error.innerHTML = "Please enter a parcel ID";
-        return false;
+    let username = document.getElementById("username").value;
+    let response = document.getElementById("userresponse");
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function(){
+        if(this.readyState == 4  && this.status ==200)
+        {
+            response.innerHTML=this.responseText;
+        }
+        else if (this.readyState==4)
+        {
+            response.innerHTML ="Error"+this.responseText;
+        }
     }
+    xhttp.open("POST", "../../Controller/CustomerRegistrationController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkUser=1&username=" +encodeURIComponent(username));
 
-    let p = parcels[id];
 
-    if (p === undefined)
-    {
-        error.innerHTML = "No parcel found with ID " + id;
-        return false;
-    }
-
-    error.innerHTML = "";
-    result.innerHTML =
-        '<div class="table-wrap">' +
-        '<table class="parcel-table">' +
-        '<tr><th>Parcel ID</th><th>Sent By</th><th>Current Location</th><th>Status</th></tr>' +
-        '<tr><td>' + id + '</td><td>' + p.sender + '</td><td>' + p.location + '</td>' +
-        '<td><span class="status ' + p.cls + '">' + p.status + '</span></td></tr>' +
-        '</table></div>';
-    return true;
 }
