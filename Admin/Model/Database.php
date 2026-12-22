@@ -31,7 +31,6 @@ class Database
         }
     }
 
-    // ================= TABLES =================
     private function createTables()
     {
         $tables=[
@@ -114,8 +113,7 @@ class Database
         }
     }
 
-    // ================= ADMIN =================
-    public function admin($Email)   //exist kore kina
+    public function admin($Email)
     {
         $sql="SELECT id FROM admins WHERE email=?";
         $stmt=$this->conn->prepare($sql);
@@ -154,7 +152,6 @@ class Database
         return null;
     }
 
-    // ================= BUSINESS =================
     public function findBusiness($Email)
     {
         $sql="SELECT * FROM businesses WHERE email=?";
@@ -180,7 +177,6 @@ class Database
         return $success;
     }
 
-    // ================= ORDERS =================
     public function getOrders($BusinessId)
     {
         $sql="SELECT order_code AS id, receiver_name AS receiver, item,
@@ -206,8 +202,7 @@ class Database
         return $success;
     }
 
-    // ================= USER =================
-    public function user($Username)   //exist kore kina
+    public function user($Username)
     {
         $sql="SELECT id FROM users WHERE username=?";
         $stmt=$this->conn->prepare($sql);
@@ -249,7 +244,6 @@ class Database
         return null;
     }
 
-    // ================= CUSTOMER PARCEL =================
     public function createCustomerParcel($ParcelCode,$UserId,$SentBy,$ExpectedDate)
     {
         $sql="INSERT INTO customer_parcels (parcel_code,user_id,sent_by,expected_date)
@@ -272,7 +266,6 @@ class Database
         return $parcels;
     }
 
-    // ================= RIDER =================
     public function rider($Email)   //exist kore kina
     {
         $sql="SELECT id FROM riders WHERE rider_email=?";
@@ -320,7 +313,6 @@ class Database
         return null;
     }
 
-    // ================= RIDER PARCEL =================
     public function getRiderParcels()
     {
         $result=$this->conn->query("SELECT * FROM rider_parcels ORDER BY id DESC");
@@ -338,7 +330,6 @@ class Database
     }
 }
 
-// Your controllers use these two classes
 class Business
 {
     public static function findByEmail($Email)
