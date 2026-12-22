@@ -119,11 +119,7 @@ input[type="reset"]:hover{
     accent-color: #a64d79;
     margin-right: 6px;
 }
-.options a{
-    color: #a64d79;
-    font-weight: bold;
-    text-decoration: none;
-}
+
 #LoginError,
 #SuccessMessage,
 #FormMessage{

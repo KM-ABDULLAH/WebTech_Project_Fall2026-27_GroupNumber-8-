@@ -39,7 +39,6 @@ include "../../Controller/AdminLoginController.php";
                     <input type="checkbox" id="remember" name="remember" <?php if($Remember) echo "checked"; ?>>
                     <label for="remember"> Remember me </label>
                 </div>
-                <a href="#"> Forgot password? </a>
             </div>
         </fieldset>
 
