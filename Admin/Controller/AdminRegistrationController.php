@@ -118,7 +118,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     if($NameError == "" && $EmailError == "" && $PhoneError == "" && $GenderError == "" && $PasswordError == "" && $ConfirmError == "")
     {
         $db = new Database();
-        if($db->adminExist($Email))
+        if($db->admin($Email))
         {
             $EmailError = "This Email is Already Registered";
         }
