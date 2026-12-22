@@ -9,7 +9,7 @@ class database
 
     private $pass="";
 
-    private $dbname="courier_management_db";
+    private $dbname="parcel_paiso";
 
     private $conn;
 
@@ -23,6 +23,9 @@ class database
                 die("Database connection failed: ". $this->conn->connect_error);
             }
               $this->conn->set_charset("utf8mb4");
+
+           
+
    }
 
    public function __destruct()
@@ -99,6 +102,54 @@ class database
             return null;
     }
 
+
+
+public function parcelExists($TrackingId)
+{
+    $sql="SELECT id FROM rider_parcels WHERE tracking_id=?";
+
+    $stmt=$this->conn->prepare($sql);
+    $stmt->bind_param("s",$TrackingId);
+    $stmt->execute();
+    $stmt->store_result();
+
+    $exist=$stmt->num_rows>0;
+
+    $stmt->close();
+
+    return $exist;
+}
+public function updateParcelStatus($TrackingId,$Status,$Otp)
+{
+    $sql="UPDATE rider_parcels
+          SET status=?, delivery_otp=?
+          WHERE tracking_id=?";
+
+    $stmt=$this->conn->prepare($sql);
+    $stmt->bind_param("sss",$Status,$Otp,$TrackingId);
+
+    $success=$stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
+public function getParcelStatus($TrackingId)
+{
+    $sql="SELECT status FROM rider_parcels WHERE tracking_id=?";
+
+    $stmt=$this->conn->prepare($sql);
+    $stmt->bind_param("s",$TrackingId);
+    $stmt->execute();
+
+    $result=$stmt->get_result();
+    $parcel=$result->fetch_assoc();
+
+    $stmt->close();
+
+    return $parcel;
+}
 }
 
 

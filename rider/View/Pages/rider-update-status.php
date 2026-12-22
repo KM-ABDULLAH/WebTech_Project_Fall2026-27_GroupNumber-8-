@@ -43,7 +43,7 @@ include "../../Controller/rider-update-status-controller.php";
 
             <div class="status-box">
 
-                <form id="statusForm" method="post" action="">
+                <form id="statusForm" method="post" action="" enctype="multipart/form-data">
 
                     <fieldset>
                         <legend>Parcel Status Information</legend>
@@ -69,13 +69,17 @@ include "../../Controller/rider-update-status-controller.php";
                                     <label for="newStatus">New Status:</label>
                                 </td>
                                 <td>
-                                    <select id="newStatus">
+                                    <select id="newStatus"  name="newStatus">
                                         <option value="">Select Status</option>
-                                        <option value="Pending">Pending</option>
-                                        <option value="In Progress">In Progress</option>
-                                        <option value="Delivered">Delivered</option>
+                                        <option value="Pending" <?php if($NewStatus=="Pending") echo "selected"; ?>>Pending</option>
+                                       <option value="In Progress" <?php if($NewStatus=="In Progress") echo "selected"; ?>>In Progress</option>
+                                        <option value="Delivered" <?php if($NewStatus=="Delivered") echo "selected"; ?>>Delivered</option>
                                     </select>
-                                    <p id="StatusError"></p> </td>
+                                    <p id="StatusError"></p> 
+                                    <span class="error">
+                                 <?php echo $StatusError; ?>
+                                        </span>
+                                        </td>
                             </tr>
 
                             <tr>
@@ -83,7 +87,7 @@ include "../../Controller/rider-update-status-controller.php";
                                     <label for="otp">Delivery OTP:</label>
                                 </td>
                                 <td>
-                                    <input type="text" id="otp" name="otp">
+                                 <input type="text" id="otp" name="otp" value="<?php echo htmlspecialchars($Otp); ?>">
                                     <p id="OtpError"></p> 
                                 <span class="error">
 
@@ -98,7 +102,7 @@ include "../../Controller/rider-update-status-controller.php";
                                     <label for="proof">Proof Photo / Signature:</label>
                                 </td>
                                 <td>
-                                      <input type="file" id="proof" accept="image/*">
+                                      <input type="file" id="proof" name="proof" accept="image/*">
                                     <p id="ProofError"></p> </td>
                             </tr>
 

@@ -170,10 +170,9 @@ $ConfirmPasswordError=validateConPassword($Password,$ConfirmPassword);
                     $EmailError="EMAIL already exist";
                 }
 
-                else if($db->createRider($Name,$Email,$Phone,$Gender,$Dob,$Shift
-                ,$Password))
+                else if($db->createRider($Name,$Email,$Phone,$Gender,$Dob,$Shift,$Password))
                 {
-          header("Location: rider-login.php");
+                   header("Location: rider-login.php");
                 exit();
                 }
                 else{
