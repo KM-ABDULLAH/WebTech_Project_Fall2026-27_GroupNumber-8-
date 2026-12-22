@@ -83,6 +83,23 @@ $Name = $Email = $Phone = $Gender = $Password = $Confirm = "";
 $NameError = $EmailError = $PhoneError = $GenderError = $PasswordError = $ConfirmError = "";
 $Message = "";
 
+// ---------- AJAX: live email check (answers the background request, then stops) ----------
+if(isset($_POST["checkEmail"]))
+{
+    $Email = trim($_POST["email"] ?? "");
+    $EmailError = validateEmail($Email);
+    if($EmailError == "")
+    {
+        $db = new Database();
+        if($db->adminExist($Email))
+        {
+            $EmailError = "This Email is Already Registered";
+        }
+    }
+    echo $EmailError == "" ? "<span class='success'>Email Available</span>" : $EmailError;
+    exit();
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $Name = trim($_POST["AdminName"] ?? "");

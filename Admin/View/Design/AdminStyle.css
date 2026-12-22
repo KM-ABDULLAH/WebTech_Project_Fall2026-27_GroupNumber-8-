@@ -134,3 +134,6 @@ input[type="reset"]:hover{
 #SuccessMessage{
     color: #14532d;
 }
+.success{
+    color: #14532d;
+}

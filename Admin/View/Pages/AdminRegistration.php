@@ -29,7 +29,7 @@ include "../../Controller/AdminRegistrationController.php";
                 <tr>
                     <td><label for="AdminEmail">Email: </label></td>
                     <td>
-                        <input type="text" name="AdminEmail" id="AdminEmail" placeholder="Enter Your Email" value="<?php echo htmlspecialchars($Email); ?>">
+                        <input type="text" name="AdminEmail" id="AdminEmail" placeholder="Enter Your Email" value="<?php echo htmlspecialchars($Email); ?>" oninput="checkEmail()">
                         <p id="EmailError"><?php echo $EmailError; ?></p>
                     </td>
                 </tr>
@@ -75,5 +75,6 @@ include "../../Controller/AdminRegistrationController.php";
         <div class="loginlink">Already have an account? <a href="AdminLogin.php">Login</a></div>
     </form>
     <script src="../JS/AdminValidation.js"></script>
+    <script src="../JS/checkEmail.js"></script>
 </body>
 </html>
