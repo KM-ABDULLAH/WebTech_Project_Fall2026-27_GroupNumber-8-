@@ -70,10 +70,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 setcookie("remember_admin", "", time() - 86400, "/");
             }
 
-            $Success = "Login Successful";
-            // The dashboard is not converted yet. When it is, uncomment these two lines:
-            // header("Location: AdminDashboard.php");
-            // exit();
+                header("Location: AdminDashboard.php");
+            exit();
         }
         else
         {
