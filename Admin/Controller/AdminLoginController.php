@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/../Model/db.php";
 
-session_start();   // needed to remember the logged-in admin
+session_start();
 
 function validateEmail($Email)
 {
@@ -33,7 +33,6 @@ $Message = "";
 $Success = "";
 $Remember = false;
 
-// If "Remember me" was ticked last time, fill the email box from the cookie
 if(isset($_COOKIE["remember_admin"]))
 {
     $Email = $_COOKIE["remember_admin"];
