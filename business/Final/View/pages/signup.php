@@ -1,5 +1,5 @@
+
 <?php
-['view' => $view, 'router' => $router] = require __DIR__ . '/paths.php';
 $errors = $errors ?? [];
 $old = $old ?? [];
 ?>
@@ -9,13 +9,13 @@ $old = $old ?? [];
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Customer sign up – ParcelPaiso?</title>
-  <link rel="stylesheet" href="<?= $view ?>/css/style.css">
-  <link rel="stylesheet" href="<?= $view ?>/css/signup.css">
+  <link rel="stylesheet" href="View/css/style.css">
+  <link rel="stylesheet" href="View/css/signup.css">
 </head>
-<body data-router="<?= $router ?>">
+<body data-router="index.php">
   <nav class="navbar">
-    <a class="logo" href="<?= $router ?>"><img src="<?= $view ?>/image/logo.png" alt="Parcel Paiso?"></a>
-    <div class="nav-links"><a href="<?= $router ?>?page=business&mode=login">Log in</a></div>
+    <a class="logo" href="index.php"><img src="View/image/logo.png" alt="Parcel Paiso?"></a>
+    <div class="nav-links"><a href="index.php?page=business&mode=login">Log in</a></div>
   </nav>
 
   <main class="wrap">
@@ -23,7 +23,7 @@ $old = $old ?? [];
       <h1>Create your customer account</h1>
       <p class="sub">Tell us about you and your damn business.</p>
 
-      <form id="signupForm" method="post" action="<?= $router ?>?page=signup">
+      <form id="signupForm" method="post" action="index.php?page=signup">
         <h2>Business details</h2>
         <div class="form-group">
           <label for="business">Business name</label>
@@ -91,10 +91,10 @@ $old = $old ?? [];
         <?php endforeach; ?>
         <button class="btn btn-full" type="submit">Create account</button>
       </form>
-      <p class="switch">Already have an account? <a href="<?= $router ?>?page=business&mode=login">Log in</a></p>
+      <p class="switch">Already have an account? <a href="index.php?page=business&mode=login">Log in</a></p>
     </div>
   </main>
 
-  <script src="<?= $view ?>/js/signup.js"></script>
+  <script src="View/js/signup.js"></script>
 </body>
 </html>
