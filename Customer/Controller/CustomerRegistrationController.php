@@ -147,6 +147,28 @@ $FullNameError = $EmailError = $PhoneError = $DobError = $GenderError = $CityErr
 $UserNameError = $PasswordError = $ConfirmError = $TermsError = "";
 $Terms = false;
 
+if(isset($_POST["checkUser"]))
+    {
+       $UserName = trim($_POST["username"] ?? "");
+       $UserNameError = validateUserName($UserName);
+       if($UserNameError=="")
+        {
+             $db = new Database();
+            if($db->userExist($UserName))
+                {
+                    $UserNameError ="UserName Already Exists";
+                }
+        }
+            
+        
+        echo $UserNameError =="" ? "<span class= 'success'> User Name Available  </span>" :$UserNameError;
+        exit(); 
+
+    }
+        
+    
+
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $FullName = trim($_POST["fullName"] ?? "");
@@ -181,13 +203,17 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         && $UserNameError == "" && $PasswordError == "" && $ConfirmError == "" && $TermsError == "")
     {
         $db = new Database();
-        if($db->userExist($UserName, $Email))
+        if($db->userExist($UserName))
         {
-            $UserNameError = "UserName Already Exist";
+            $UserNameError = "UserName Already Exists";
         }
+        else if ($db->emailExists($Email))
+            {
+                $EmailError="Email Already in Use";
+            }
         else if($db->createuser($FullName, $Phone, $Email, $UserName, $Password, $Dob, $Gender, $City, $Address))
         {
-            header("Location: CustomerLogin.php");
+            header("Location: customerLogin.php");
             exit();
         }
         else

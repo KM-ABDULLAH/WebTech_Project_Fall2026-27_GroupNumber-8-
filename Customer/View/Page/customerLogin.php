@@ -24,6 +24,7 @@ include "../../Controller/CustomerLoginController.php";
     <div class = "login-card">
         <h2>Login</h2>
         <form id="loginForm" method="post" action="" novalidate>
+            <span class="error"><?php echo $Message; ?></span>
             <div class="field">
                     <label for="username">Username:</label>
                     <span class="error" id="LoginUserError"><?php echo $UserNameError; ?></span>
