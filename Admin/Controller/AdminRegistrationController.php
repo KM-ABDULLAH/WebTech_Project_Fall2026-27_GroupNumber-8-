@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . "/../Model/db.php";
 
-// One validate function per field: returns an error text, or "" if the field is fine
 function validateName($Name)
 {
     if($Name == "")
@@ -80,7 +79,6 @@ function validateConfirm($Confirm, $Password)
     return "";
 }
 
-// Variables the view will print
 $Name = $Email = $Phone = $Gender = $Password = $Confirm = "";
 $NameError = $EmailError = $PhoneError = $GenderError = $PasswordError = $ConfirmError = "";
 $Message = "";
@@ -101,7 +99,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $PasswordError = validatePassword($Password);
     $ConfirmError = validateConfirm($Confirm, $Password);
 
-    // Only touch the database if every field is valid
     if($NameError == "" && $EmailError == "" && $PhoneError == "" && $GenderError == "" && $PasswordError == "" && $ConfirmError == "")
     {
         $db = new Database();

@@ -1,7 +1,7 @@
 <?php
 session_start();
-session_unset();      // removes everything stored in the session
-session_destroy();    // ends the session
+session_unset();
+session_destroy();
 header("Location: ../View/Pages/AdminLogin.php");
 exit();
 ?>
