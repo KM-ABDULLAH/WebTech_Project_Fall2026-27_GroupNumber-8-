@@ -1,23 +1,24 @@
-<!DOCTYPE html>
 <?php
+['view' => $view, 'router' => $router] = require __DIR__ . '/paths.php';
 $businessName = $businessName ?? '';
 $userEmail = $userEmail ?? '';
 ?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard – ParcelPaiso?</title>
-  <link rel="stylesheet" href="app/views/css/style.css">
-  <link rel="stylesheet" href="app/views/css/dashboard.css">
+  <link rel="stylesheet" href="<?= $view ?>/css/style.css">
+  <link rel="stylesheet" href="<?= $view ?>/css/dashboard.css">
 </head>
-<body>
+<body data-router="<?= $router ?>">
   <nav class="navbar">
-    <a class="logo" href="index.php"><img src="app/views/image/logo.png" alt="Parcel Paiso?"></a>
+    <a class="logo" href="<?= $router ?>"><img src="<?= $view ?>/image/logo.png" alt="Parcel Paiso?"></a>
     <div class="nav-links">
       <span style="background-color:#DC143C; color: white;"><?= htmlspecialchars($businessName) ?></span> <span>|</span>
       <span><?= htmlspecialchars($userEmail) ?></span> <span>|</span>
-      <a class="logout" href="index.php?page=logout">Log out</a>
+      <a class="logout" href="<?= $router ?>?page=logout">Log out</a>
     </div>
   </nav>
 
@@ -46,7 +47,7 @@ $userEmail = $userEmail ?? '';
         <form id="requestForm" class="card">
           <div class="form-group">
             <label for="rName">Receiver name</label>
-            <input id="rName" required palceholder="Pasa Bhai">
+            <input id="rName" required placeholder="Pasa Bhai">
           </div>
           <div class="form-group">
             <label for="rPhone">Receiver phone</label>
@@ -92,6 +93,6 @@ $userEmail = $userEmail ?? '';
     </div>
   </div>
 
-  <script src="app/views/js/dashboard.js"></script>
+  <script src="<?= $view ?>/js/dashboard.js"></script>
 </body>
 </html>

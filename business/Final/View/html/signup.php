@@ -1,20 +1,21 @@
-<!DOCTYPE html>
 <?php
+['view' => $view, 'router' => $router] = require __DIR__ . '/paths.php';
 $errors = $errors ?? [];
 $old = $old ?? [];
 ?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Customer sign up – ParcelPaiso?</title>
-  <link rel="stylesheet" href="app/views/css/style.css">
-  <link rel="stylesheet" href="app/views/css/signup.css">
+  <link rel="stylesheet" href="<?= $view ?>/css/style.css">
+  <link rel="stylesheet" href="<?= $view ?>/css/signup.css">
 </head>
-<body>
+<body data-router="<?= $router ?>">
   <nav class="navbar">
-    <a class="logo" href="index.php"><img src="app/views/image/logo.png" alt="Parcel Paiso?"></a>
-    <div class="nav-links"><a href="index.php?page=business&mode=login">Log in</a></div>
+    <a class="logo" href="<?= $router ?>"><img src="<?= $view ?>/image/logo.png" alt="Parcel Paiso?"></a>
+    <div class="nav-links"><a href="<?= $router ?>?page=business&mode=login">Log in</a></div>
   </nav>
 
   <main class="wrap">
@@ -22,7 +23,7 @@ $old = $old ?? [];
       <h1>Create your customer account</h1>
       <p class="sub">Tell us about you and your damn business.</p>
 
-      <form id="signupForm" method="post" action="index.php?page=signup">
+      <form id="signupForm" method="post" action="<?= $router ?>?page=signup">
         <h2>Business details</h2>
         <div class="form-group">
           <label for="business">Business name</label>
@@ -33,11 +34,11 @@ $old = $old ?? [];
             <label for="type">Business type</label>
             <select id="type" name="type" required>
               <option value="">Select type</option>
-              <option>Online shop</option>
-              <option>Retail store</option>
-              <option>Wholesaler</option>
-              <option>Restaurant / food</option>
-              <option>Other</option>
+              <option <?= ($old['type'] ?? '') === 'Online shop' ? 'selected' : '' ?>>Online shop</option>
+              <option <?= ($old['type'] ?? '') === 'Retail store' ? 'selected' : '' ?>>Retail store</option>
+              <option <?= ($old['type'] ?? '') === 'Wholesaler' ? 'selected' : '' ?>>Wholesaler</option>
+              <option <?= ($old['type'] ?? '') === 'Restaurant / food' ? 'selected' : '' ?>>Restaurant / food</option>
+              <option <?= ($old['type'] ?? '') === 'Other' ? 'selected' : '' ?>>Other</option>
             </select>
           </div>
           <div class="form-group">
@@ -90,10 +91,10 @@ $old = $old ?? [];
         <?php endforeach; ?>
         <button class="btn btn-full" type="submit">Create account</button>
       </form>
-      <p class="switch">Already have an account? <a href="index.php?page=business&mode=login">Log in</a></p>
+      <p class="switch">Already have an account? <a href="<?= $router ?>?page=business&mode=login">Log in</a></p>
     </div>
   </main>
 
-  <script src="app/views/js/signup.js"></script>
+  <script src="<?= $view ?>/js/signup.js"></script>
 </body>
 </html>
