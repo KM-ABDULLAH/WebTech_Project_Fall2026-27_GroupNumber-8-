@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../Model/customerDb.php";
+require_once __DIR__ . "/../Model/Database.php";
 
 function validateFullName($FullName)
 {
@@ -14,18 +14,6 @@ function validateFullName($FullName)
     return "";
 }
 
-function validateEmail($Email)
-{
-    if($Email == "")
-    {
-        return "Email Is Required";
-    }
-    if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
-    {
-        return "Enter a Valid Email Address";
-    }
-    return "";
-}
 
 function validatePhone($Phone)
 {
@@ -142,8 +130,8 @@ function validateConfirm($Password, $Confirm)
     return "";
 }
 
-$FullName = $Email = $Phone = $Dob = $Gender = $City = $Address = $UserName = $Password = "";
-$FullNameError = $EmailError = $PhoneError = $DobError = $GenderError = $CityError = $AddressError = "";
+$FullName = $Phone = $Dob = $Gender = $City = $Address = $UserName = $Password = "";
+$FullNameError = $PhoneError = $DobError = $GenderError = $CityError = $AddressError = "";
 $UserNameError = $PasswordError = $ConfirmError = $TermsError = "";
 $Terms = false;
 
@@ -154,7 +142,7 @@ if(isset($_POST["checkUser"]))
        if($UserNameError=="")
         {
              $db = new Database();
-            if($db->userExist($UserName))
+            if($db->user($UserName))
                 {
                     $UserNameError ="UserName Already Exists";
                 }
@@ -172,7 +160,6 @@ if(isset($_POST["checkUser"]))
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $FullName = trim($_POST["fullName"] ?? "");
-    $Email    = trim($_POST["email"] ?? "");
     $Phone    = trim($_POST["phone"] ?? "");
     $Dob      = $_POST["dob"] ?? "";
     $Gender   = $_POST["gender"] ?? "";
@@ -184,7 +171,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $Terms    = isset($_POST["terms"]);
 
     $FullNameError = validateFullName($FullName);
-    $EmailError    = validateEmail($Email);
     $PhoneError    = validatePhone($Phone);
     $DobError      = validateDob($Dob);
     $GenderError   = validateGender($Gender);
@@ -198,20 +184,17 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $TermsError = "You must agree to the terms and conditions";
     }
 
-    if($FullNameError == "" && $EmailError == "" && $PhoneError == "" && $DobError == ""
+    if($FullNameError == "" && $PhoneError == "" && $DobError == ""
         && $GenderError == "" && $CityError == "" && $AddressError == ""
         && $UserNameError == "" && $PasswordError == "" && $ConfirmError == "" && $TermsError == "")
     {
         $db = new Database();
-        if($db->userExist($UserName))
+        if($db->user($UserName))
         {
             $UserNameError = "UserName Already Exists";
         }
-        else if ($db->emailExists($Email))
-            {
-                $EmailError="Email Already in Use";
-            }
-        else if($db->createuser($FullName, $Phone, $Email, $UserName, $Password, $Dob, $Gender, $City, $Address))
+       
+        else if($db->createuser($FullName, $Phone, $UserName, $Password, $Dob, $Gender, $City, $Address))
         {
             header("Location: customerLogin.php");
             exit();
