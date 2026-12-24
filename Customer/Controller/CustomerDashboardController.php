@@ -1,5 +1,5 @@
 <?php 
-require_once __DIR__ . "/../Model/customerDb.php";
+require_once __DIR__ . "/../Model/Database.php";
 session_start();
 if(isset($_GET["logout"]))
 {
@@ -35,7 +35,7 @@ function validateParcelId($ParcelId)
 
 $db = new Database();
 $UserId = $_SESSION["user_id"];
-$Parcels = $db->getParcelsByUser($UserId);
+$Parcels = $db->getCustomerParcels($UserId);
 
 $TotalOrders = count($Parcels);
 $DeliveredCount = 0;
@@ -55,16 +55,18 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($ParcelError == "")
     {
-        $Found = $db->trackParcel($UserId, $ParcelId);
-        if($Found)
+        $Found = null;
+         foreach($Parcels as $P)
         {
             $TrackResult = $Found;
-        }
-        else
-        {
-            $ParcelError = "No parcel found with that ID";
-        }
+            if($P["parcel_code"] == $ParcelId)
+            {
+                $Found = $P;
+                break;
+            }
+      
     }
+}
 }
 ?>
 
